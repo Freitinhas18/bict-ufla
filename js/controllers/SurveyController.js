@@ -84,7 +84,7 @@ function saveSurveyWithQuiz(score, total, pct, cat, time) {
     { genero:'', idade:'', situacao:'', ufla:'', bict:'', interesse:'' };
   const st  = loadSurveyData();
   const now = new Date();
-  st.push({
+  const entry = {
     data:            now.toLocaleDateString('pt-BR'),
     hora:            now.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }),
     genero:          survey.genero,
@@ -98,9 +98,21 @@ function saveSurveyWithQuiz(score, total, pct, cat, time) {
     trilha_sugerida: '',
     categoria:       cat,
     tempo:           time
-  });
+  };
+
+  // ── localStorage (offline / backup local) ────
+  st.push(entry);
   try { localStorage.setItem(SURVEY_KEY, JSON.stringify(st)); } catch (e) {}
   window._lastSurveyIdx = st.length - 1;
+
+  // ── Firestore (nuvem) ─────────────────────────
+  // saveToFirestore é exposta por js/firebase-init.js (módulo ES)
+  if (typeof window.saveToFirestore === 'function') {
+    window.saveToFirestore(entry);
+    // guarda referência para atualizar o campo interesse depois (finishPostQuiz)
+    window._firestoreLastEntry = entry;
+  }
+
   updateExportCount();
 }
 
@@ -148,13 +160,28 @@ function selectPostOpt(value, el) {
 }
 
 function finishPostQuiz() {
+  const interesse = surveyAnswers.interesse || '(não respondeu)';
+
+  // ── localStorage ──────────────────────────────
   try {
     const st  = loadSurveyData();
     const idx = window._lastSurveyIdx;
     if (idx != null && st[idx]) {
-      st[idx].interesse_bict = surveyAnswers.interesse || '(não respondeu)';
+      st[idx].interesse_bict = interesse;
       localStorage.setItem(SURVEY_KEY, JSON.stringify(st));
     }
   } catch (e) {}
+
+  // ── Firestore: salva a resposta pós-quiz como novo doc ──
+  // (não é possível editar o doc anterior sem o ID — salvamos o interesse separado)
+  if (typeof window.saveToFirestore === 'function' && window._firestoreLastEntry) {
+    window.saveToFirestore({
+      tipo:           'interesse_pos_quiz',
+      interesse_bict: interesse,
+      ref_data:       window._firestoreLastEntry.data,
+      ref_hora:       window._firestoreLastEntry.hora
+    });
+  }
+
   showPage('s-result');
 }
