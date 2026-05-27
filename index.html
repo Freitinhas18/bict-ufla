@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BICT UFLA – Quiz & Jogos</title>
+
+  <!-- ── CSS ──────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/futuro.css">
+  <link rel="stylesheet" href="css/survey.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div class="app">
+
+<!-- ═══ HOME ══════════════════════════════════════════ -->
+<div id="s-home" class="screen active">
+<div class="card">
+  <button class="gear-btn" onclick="openSettings()" title="Configurações">&#9881;&#65039;</button>
+  <div class="chip">UFLA · São Sebastião do Paraíso</div>
+  <h1 class="htitle">Quiz <span class="hl">BICT</span><br>Descubra sua Trilha</h1>
+  <p class="hsub">Teste seus conhecimentos sobre o Bacharelado Interdisciplinar em Inovação, Ciência e Tecnologia.</p>
+  <div class="tgrid">
+    <div class="tchip"><span class="dot dsw"></span>Engenharia de Software</div>
+    <div class="tchip"><span class="dot dee"></span>Engenharia Elétrica</div>
+    <div class="tchip"><span class="dot dep"></span>Engenharia de Produção</div>
+    <div class="tchip"><span class="dot dmk"></span>Mercado &amp; Pesquisa</div>
+  </div>
+  <button class="btn btn-p" onclick="openSurvey()" style="margin-bottom:.7rem">&#9889; Iniciar Quiz</button>
+  <div class="games-row">
+    <button class="gpill gpill-board" onclick="showPage('s-setup')">&#127922; Trilha do BICT</button>
+    <button class="gpill gpill-futuro" onclick="showPage('s-tfuturo')">&#127939; Trilha do Futuro</button>
+  </div>
+  <div class="foot">São Sebastião do Paraíso – MG</div>
+</div>
+</div>
+
+<!-- ═══ ENQUETE ══════════════════════════════════════════ -->
+<div id="s-survey" class="screen">
+<div class="card">
+
+  <!-- Header -->
+  <div class="survey-hdr">
+    <div class="s-badge">&#128203; Enquete Rápida</div>
+    <h2>Antes de começar...</h2>
+    <p>Só 5 perguntas rápidas! Suas respostas ajudam a UFLA a melhorar.</p>
+  </div>
+
+  <!-- Progress dots -->
+  <div class="survey-progress">
+    <div class="s-step active" id="sp0"></div>
+    <div class="s-step" id="sp1"></div>
+    <div class="s-step" id="sp2"></div>
+    <div class="s-step" id="sp3"></div>
+    <div class="s-step" id="sp4"></div>
+  </div>
+
+  <!-- Q0: Gênero -->
+  <div class="sq-block visible" id="sq-0">
+    <div class="sq-label">Pergunta 1 de 5</div>
+    <div class="sq-text">Como você se identifica?</div>
+    <div class="sq-chips" id="chips-genero">
+      <button class="sq-chip" onclick="selectChip('genero','Homem',this)">&#128104; Homem</button>
+      <button class="sq-chip" onclick="selectChip('genero','Mulher',this)">&#128105; Mulher</button>
+      <button class="sq-chip" onclick="selectChip('genero','Prefiro não dizer',this)">&#129333; Prefiro não dizer</button>
+    </div>
+    <div class="sq-nav">
+      <button class="btn btn-p" onclick="surveyNext(0)" id="sn-0" disabled style="opacity:.45">Próxima &#8594;</button>
+    </div>
+  </div>
+
+  <!-- Q1: Idade -->
+  <div class="sq-block" id="sq-1">
+    <div class="sq-label">Pergunta 2 de 5</div>
+    <div class="sq-text">Qual é a sua idade?</div>
+    <div class="sq-chips" id="chips-idade">
+      <button class="sq-chip" onclick="selectChip('idade','-15',this)">&#8722;15</button>
+      <button class="sq-chip" onclick="selectChip('idade','16',this)">16</button>
+      <button class="sq-chip" onclick="selectChip('idade','17',this)">17</button>
+      <button class="sq-chip" onclick="selectChip('idade','18',this)">18</button>
+      <button class="sq-chip" onclick="selectChip('idade','+19',this)">+19</button>
+    </div>
+    <div class="sq-nav">
+      <button class="btn btn-s" onclick="surveyBack(1)">&#8592; Voltar</button>
+      <button class="btn btn-p" onclick="surveyNext(1)" id="sn-1" disabled style="opacity:.45">Próxima &#8594;</button>
+    </div>
+  </div>
+  <!-- Q2: Situação -->
+  <div class="sq-block" id="sq-2">
+    <div class="sq-label">Pergunta 3 de 5</div>
+    <div class="sq-text">Qual alternativa melhor descreve sua situação atual?</div>
+    <div class="sq-opts" id="opts-situacao">
+      <div class="sq-opt" onclick="selectOpt('situacao','Moro em SSP e estudo em escola pública',this)"><span class="sq-opt-dot"></span>Moro em São Sebastião do Paraíso e estudo em escola pública</div>
+      <div class="sq-opt" onclick="selectOpt('situacao','Moro em SSP e estudo em escola particular',this)"><span class="sq-opt-dot"></span>Moro em São Sebastião do Paraíso e estudo em escola particular</div>
+      <div class="sq-opt" onclick="selectOpt('situacao','Moro em outra cidade e estudo em escola pública',this)"><span class="sq-opt-dot"></span>Moro em outra cidade e estudo em escola pública</div>
+      <div class="sq-opt" onclick="selectOpt('situacao','Moro em outra cidade e estudo em escola particular',this)"><span class="sq-opt-dot"></span>Moro em outra cidade e estudo em escola particular</div>
+      <div class="sq-opt" onclick="selectOpt('situacao','Prefiro não responder',this)"><span class="sq-opt-dot"></span>Prefiro não responder</div>
+    </div>
+    <div class="sq-nav">
+      <button class="btn btn-s" onclick="surveyBack(2)">&#8592; Voltar</button>
+      <button class="btn btn-p" onclick="surveyNext(2)" id="sn-2" disabled style="opacity:.45">Próxima &#8594;</button>
+    </div>
+  </div>
+
+
+  <!-- Q3: Conhecia UFLA? -->
+  <div class="sq-block" id="sq-3">
+    <div class="sq-label">Pergunta 4 de 5</div>
+    <div class="sq-text">Antes desta atividade do UFLA de Portas Abertas, você já conhecia ou já tinha ouvido falar da UFLA?</div>
+    <div class="sq-opts" id="opts-ufla">
+      <div class="sq-opt" onclick="selectOpt('ufla','Sim, eu já conhecia bem',this)"><span class="sq-opt-dot"></span>Sim, eu já conhecia bem</div>
+      <div class="sq-opt" onclick="selectOpt('ufla','Sim, já tinha ouvido falar, mas sabia pouco',this)"><span class="sq-opt-dot"></span>Sim, já tinha ouvido falar, mas sabia pouco</div>
+      <div class="sq-opt" onclick="selectOpt('ufla','Não, estou conhecendo agora',this)"><span class="sq-opt-dot"></span>Não, estou conhecendo agora</div>
+      <div class="sq-opt" onclick="selectOpt('ufla','Não tenho certeza',this)"><span class="sq-opt-dot"></span>Não tenho certeza</div>
+    </div>
+    <div class="sq-nav">
+      <button class="btn btn-s" onclick="surveyBack(3)">&#8592; Voltar</button>
+      <button class="btn btn-p" onclick="surveyNext(3)" id="sn-3" disabled style="opacity:.45">Próxima &#8594;</button>
+    </div>
+  </div>
+
+  <!-- Q4: Conhecia BICT? -->
+  <div class="sq-block" id="sq-4">
+    <div class="sq-label">Pergunta 5 de 5</div>
+    <div class="sq-text">Antes desta atividade, você já conhecia ou já tinha ouvido falar do BICT?</div>
+    <div class="sq-opts" id="opts-bict">
+      <div class="sq-opt" onclick="selectOpt('bict','Sim, eu já conhecia bem',this)"><span class="sq-opt-dot"></span>Sim, eu já conhecia bem</div>
+      <div class="sq-opt" onclick="selectOpt('bict','Sim, já tinha ouvido falar, mas sabia pouco',this)"><span class="sq-opt-dot"></span>Sim, já tinha ouvido falar, mas sabia pouco</div>
+      <div class="sq-opt" onclick="selectOpt('bict','Não conhecia',this)"><span class="sq-opt-dot"></span>Não conhecia</div>
+      <div class="sq-opt" onclick="selectOpt('bict','Não tenho certeza',this)"><span class="sq-opt-dot"></span>Não tenho certeza</div>
+    </div>
+    <div class="sq-nav">
+      <button class="btn btn-s" onclick="surveyBack(4)">&#8592; Voltar</button>
+      <button class="btn btn-p" onclick="surveyFinish()" id="sn-4" disabled style="opacity:.45">&#9889; Começar Quiz!</button>
+    </div>
+  </div>
+
+
+  <!-- Skip -->
+  <div class="survey-skip">
+    <button onclick="surveySkip()">Pular enquete e ir direto ao quiz</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ QUIZ ══════════════════════════════════════════ -->
+<div id="s-quiz" class="screen">
+<div class="card">
+  <div class="qhdr">
+    <div class="qctr">Pergunta <strong id="qNum">1</strong> de <strong id="qTotal">10</strong></div>
+    <div class="qhdr-right">
+      <div class="streak-badge hidden" id="streakBadge">&#128293; <span id="streakNum">0</span></div>
+      <div class="spill" id="scorePill">&#10022; <span id="qScore">0</span> pts</div>
+    </div>
+  </div>
+  <div class="timer-wrap hidden" id="timerWrap">
+    <div class="tbar-track"><div class="tbar-fill" id="tbarFill" style="width:100%"></div></div>
+    <div class="tnum" id="tnum">30</div>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  <div id="catQ"></div>
+  <div class="qtxt" id="qtxt"></div>
+  <div class="opts" id="optsWrap"></div>
+  <div class="fb" id="fb"><span class="fbi" id="fbi"></span><span id="fbt"></span></div>
+  <div class="nxt" id="nxtArea" style="display:none">
+    <button class="btn btn-p" id="nxtBtn" onclick="nextQ()">Próxima &#8594;</button>
+  </div>
+  <div class="abandon-row"><button class="abandon-btn" onclick="openModal()">Abandonar</button></div>
+</div>
+</div>
+
+<!-- ═══ RESULTADO ═════════════════════════════════════ -->
+<div id="s-result" class="screen">
+<div class="card">
+  <div class="rtop">
+    <div class="rring"><svg id="rsvg" viewBox="0 0 120 120"></svg></div>
+    <div class="rtit" id="rtit"></div>
+    <div class="rpct" id="rpct"></div>
+    <div class="res-extras" id="resExtras"></div>
+    <div class="rmsg" id="rmsg"></div>
+  </div>
+  <div class="tcard" id="tcard"><h3 id="ttit"></h3><p id="tdesc"></p></div>
+  <div class="bsec" id="bsec"></div>
+  <div class="res-btns">
+    <button class="btn btn-p"  onclick="openSurvey()">&#128260; Jogar Novamente</button>
+    <button class="btn btn-s"  onclick="openSettings()">&#9881;&#65039; Configurar</button>
+    <button class="btn btn-v"  id="btnReview" onclick="showReview();showPage('s-review')">&#128203; Ver Erros</button>
+    <button class="btn btn-s"  onclick="goHome()">&#127968; Início</button>
+  </div>
+  <div class="foot">BICT · UFLA</div>
+</div>
+</div>
+
+<!-- ═══ PÓS-QUIZ (última pergunta da enquete) ════════════ -->
+<div id="s-postquiz" class="screen">
+<div class="card">
+  <div class="survey-hdr" style="margin-bottom:1.2rem">
+    <div class="s-badge">&#127942; Última Pergunta</div>
+    <h2>Você completou o Quiz!</h2>
+    <p>Só mais uma pergunta rápida sobre sua experiência.</p>
+  </div>
+  <div class="sq-text" style="margin-bottom:1.1rem;font-size:1.05rem">
+    Depois desta atividade, você gostaria de saber mais sobre o BICT?
+  </div>
+  <div class="sq-opts" id="opts-interesse">
+    <div class="sq-opt" onclick="selectPostOpt('Sim',this)"><span class="sq-opt-dot"></span>Sim</div>
+    <div class="sq-opt" onclick="selectPostOpt('Talvez',this)"><span class="sq-opt-dot"></span>Talvez</div>
+    <div class="sq-opt" onclick="selectPostOpt('Não',this)"><span class="sq-opt-dot"></span>Não</div>
+    <div class="sq-opt" onclick="selectPostOpt('Ainda não sei',this)"><span class="sq-opt-dot"></span>Ainda não sei</div>
+  </div>
+  <div style="display:flex;gap:.55rem;margin-top:1.3rem">
+    <button class="btn btn-s" onclick="showPage('s-result')">&#8592; Ver Resultado</button>
+    <button class="btn btn-p" id="postQuizConfirm" onclick="finishPostQuiz()" disabled style="opacity:.45;flex:1">Confirmar &#10003;</button>
+  </div>
+  <div style="text-align:center;margin-top:.65rem">
+    <button style="background:none;border:none;color:var(--mut);font-size:.77rem;cursor:pointer;font-family:inherit;text-decoration:underline" onclick="finishPostQuiz()">Pular esta pergunta</button>
+  </div>
+</div>
+</div>
+
+
+<!-- ═══ REVISÃO ═══════════════════════════════════════ -->
+<div id="s-review" class="screen">
+<div class="card">
+  <div class="rev-hdr">
+    <h2>&#128203; Revisão de Erros</h2>
+    <span id="revCount" style="font-size:.79rem;color:var(--mut)"></span>
+  </div>
+  <div class="rev-list" id="revList"></div>
+  <div class="rev-footer">
+    <button class="btn btn-s" onclick="showPage('s-result')">&#8592; Resultado</button>
+    <button class="btn btn-p" onclick="startQuiz()">&#128260; Jogar Novamente</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ ESTATÍSTICAS ══════════════════════════════════ -->
+<div id="s-stats" class="screen">
+<div class="card">
+  <div class="stats-hdr">
+    <h2>&#128202; Estatísticas</h2>
+    <button class="btn-back" onclick="goHome()">&#8592; Voltar</button>
+  </div>
+  <div class="sgrid" id="sgrid"></div>
+  <div class="hist-ttl">Últimas Partidas</div>
+  <div class="hist-list" id="histList"></div>
+  <div class="stats-footer">
+    <button class="btn btn-r" onclick="resetStats()">&#128465;&#65039; Resetar</button>
+    <button class="btn btn-p" onclick="goHome();setTimeout(openSettings,300)">&#9889; Novo Quiz</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ BANCO DE PERGUNTAS ════════════════════════════ -->
+<div id="s-banco" class="screen">
+<div class="card">
+  <div class="banco-hdr">
+    <div><h2>&#128218; Banco de Perguntas</h2><div class="banco-tot" id="bancoTot"></div></div>
+    <button class="btn-back" onclick="goHome()">&#8592; Voltar</button>
+  </div>
+  <div class="sb">
+    <span style="color:var(--mut)">&#128269;</span>
+    <input type="text" id="sbInput" placeholder="Buscar pergunta..." oninput="renderBanco()">
+  </div>
+  <div class="ftabs">
+    <button class="ftab f-all active" onclick="setFilter('all',this)">Todas</button>
+    <button class="ftab f-geral"      onclick="setFilter('geral',this)">Geral</button>
+    <button class="ftab f-sw"         onclick="setFilter('sw',this)">Software</button>
+    <button class="ftab f-ee"         onclick="setFilter('ee',this)">Elétrica</button>
+    <button class="ftab f-ep"         onclick="setFilter('ep',this)">Produção</button>
+    <button class="ftab f-mk"         onclick="setFilter('mk',this)">Mercado</button>
+  </div>
+  <div class="qcards" id="qcards"></div>
+  <div class="banco-footer" style="margin-top:.8rem">
+    <button class="btn btn-p" onclick="goHome();setTimeout(openSettings,300)">&#9889; Iniciar Quiz</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ TRILHA DO BICT – SETUP ════════════════════════ -->
+<div id="s-setup" class="screen">
+<div class="card">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem">
+    <button class="btn-back" onclick="goHome()" style="margin-bottom:0">&#8592; Início</button>
+    <button class="game-gear-btn" onclick="openBoardSettings()" title="Configurações">&#9881;&#65039;</button>
+  </div>
+  <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:.25rem">&#127922; Trilha do BICT</h2>
+  <p style="font-size:.82rem;color:var(--mut);margin-bottom:1.2rem">Configure os jogadores e comece!</p>
+  <!-- Seletor de modo -->
+  <div class="mode-selector">
+    <button class="mode-card mode-on" id="mode-13" onclick="setBoardMode(13,this)">
+      <span class="mode-card-icon">&#127922;</span>
+      <span class="mode-card-title">Completo</span>
+      <span class="mode-card-desc">Percurso completo por todas as zonas</span>
+      <span class="mode-card-badge">13 casas</span>
+    </button>
+    <button class="mode-card" id="mode-7" onclick="setBoardMode(7,this)">
+      <span class="mode-card-icon">&#9889;</span>
+      <span class="mode-card-title">Rápido</span>
+      <span class="mode-card-desc">Ideal para atividades curtas</span>
+      <span class="mode-card-badge">7 casas</span>
+    </button>
+  </div>
+  <div id="boardModeInfo" style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);border-radius:var(--r);padding:.65rem .9rem;margin-bottom:1.1rem;font-size:.8rem;color:var(--mut);line-height:1.6">
+    &#127914; <strong style="color:var(--txt)" id="modeInfoText">13 casas</strong> &nbsp;·&nbsp; <strong style="color:var(--green)">Fácil +1 casa</strong> &nbsp;·&nbsp; <strong style="color:var(--amber)">Média +2 casas</strong> &nbsp;·&nbsp; Sequência: 3F &#8594; 1M
+  </div>
+  <div class="player-count-row">
+    <div class="pc-label">Jogadores</div>
+    <div class="pc-ctrl">
+      <button class="pc-btn" onclick="changePlayerCount(-1)">&#8722;</button>
+      <span class="pc-num" id="pcNum">3</span>
+      <button class="pc-btn" onclick="changePlayerCount(1)">+</button>
+    </div>
+  </div>
+  <div class="setup-grid" id="setupGrid"></div>
+  <div class="btn-row">
+    <button class="btn btn-v" onclick="showBoardRules()" style="flex:0 0 auto;width:auto;padding:.76rem 1.2rem">&#128203; Regras</button>
+    <button class="btn btn-p" onclick="startBoardGame()">Iniciar Jogo &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ TRILHA DO BICT – JOGO ═════════════════════════ -->
+<div id="s-game" class="screen">
+<div class="card">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;gap:.5rem;flex-wrap:wrap">
+    <h2 style="font-size:1.05rem;font-weight:800">&#127922; Trilha do BICT</h2>
+    <div style="display:flex;gap:.4rem">
+      <button class="game-gear-btn" onclick="openBoardSettings()" title="Config">&#9881;&#65039;</button>
+      <button class="btn-back" onclick="showBoardRules()" style="margin-bottom:0">&#128203; Regras</button>
+      <button class="btn btn-r btn-sm" onclick="openBoardModal()">&#10005; Sair</button>
+    </div>
+  </div>
+  <div class="board-wrap"><div class="board" id="boardGrid"></div></div>
+  <div class="score-panel"><div class="sp-title">Posições</div><div class="sp-rows" id="scorePanelRows"></div></div>
+  <div class="turn-info" id="turnInfo"></div>
+  <!-- PERGUNTA + OPÇÕES (visível para todos) -->
+  <div id="boardQPhase" style="display:none">
+    <div class="bq-question-block">
+      <div class="bq-zone-tag" id="bqZone"></div>
+      <div class="bq-text" id="bqText"></div>
+      <div class="bq-options" id="bqOptions"></div>
+    </div>
+
+    <!-- Cada jogador escolhe sua letra -->
+    <div class="all-players-section" id="allPlayersSection"></div>
+
+    <!-- Botão corrigir (aparece quando todos escolheram) -->
+    <button class="correct-btn" id="correctBtn" onclick="showRoundResult()" disabled>
+      &#10003; Corrigir
+    </button>
+  </div>
+
+  <!-- Resultado da rodada -->
+  <div class="round-result-new" id="roundResult" style="display:none">
+    <div class="rr-header">
+      <span>&#127942; Resposta correta:</span>
+      <div class="rr-correct-answer" id="rrCorrectAnswer"></div>
+    </div>
+    <div id="rrRows"></div>
+  </div>
+  <div class="nxt" id="bNxtArea" style="display:none">
+    <button class="btn btn-p" id="bNxtBtn" onclick="boardNextRound()">Próxima Rodada &#8594;</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ TRILHA DO BICT – VENCEDOR ════════════════════ -->
+<div id="s-win" class="screen">
+<div class="card">
+  <div class="win-hero">
+    <span class="win-trophy">&#127942;</span>
+    <div class="win-title" id="winTitle"></div>
+    <div class="win-sub">chegou primeiro ao final da Trilha do BICT!</div>
+  </div>
+  <div class="podium" id="podium"></div>
+  <div class="btn-row">
+    <button class="btn btn-p" onclick="showPage('s-setup');renderSetupGrid()">&#128260; Jogar Novamente</button>
+    <button class="btn btn-s" onclick="goHome()">&#127968; Início</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ TRILHA DO FUTURO ══════════════════════════════ -->
+<div id="s-tfuturo" class="screen">
+<div class="card">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem">
+    <button class="btn-back" onclick="goHome()" style="margin-bottom:0">&#8592; Início</button>
+    <button class="game-gear-btn" onclick="openFutSettings()" title="Configurações da Trilha">&#9881;&#65039;</button>
+  </div>
+  <div class="guide-hdr">
+    <h2>&#127939; Trilha do Futuro</h2>
+    <p>Guia completo para o monitor &middot; Corrida de saco presencial</p>
+  </div>
+  <div class="guide-tabs">
+    <button class="gtab gactive" onclick="futSetTab('geral',this)">&#127758; Geral</button>
+    <button class="gtab" onclick="futSetTab('paradas',this)">&#128205; Paradas</button>
+    <button class="gtab" onclick="futSetTab('perguntas',this)">&#10067; Perguntas</button>
+    <button class="gtab" onclick="futSetTab('cards',this)">&#127183; Cards</button>
+    <button class="gtab" onclick="futSetTab('material',this)">&#128196; Material</button>
+    <button class="gtab" onclick="futSetTab('regras',this)">&#128221; Regras</button>
+  </div>
+  <div class="gtab-panel gvis" id="tp-geral">
+    <div class="info-grid">
+      <div class="info-box"><div class="info-box-icon">&#9201;</div><div class="info-box-val">3&ndash;5 min</div><div class="info-box-lbl">Duração</div></div>
+      <div class="info-box"><div class="info-box-icon">&#128100;</div><div class="info-box-val">3 por rodada</div><div class="info-box-lbl">Participantes</div></div>
+      <div class="info-box"><div class="info-box-icon">&#128260;</div><div class="info-box-val">6&ndash;8 metros</div><div class="info-box-lbl">Percurso</div></div>
+      <div class="info-box"><div class="info-box-icon">&#128205;</div><div class="info-box-val">3 paradas</div><div class="info-box-lbl">Etapas</div></div>
+    </div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n0">&#127775;</div><div><div class="stop-title">Tema</div></div></div><div class="stop-body">Os participantes estão <strong>entrando na UFLA</strong>, conhecendo o BICT, vivendo experiências universitárias e descobrindo onde o BICT pode levá-los no futuro.</div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n0">&#127945;</div><div><div class="stop-title">Objetivo</div></div></div><div class="stop-body">Completar a Trilha do Futuro passando pelas <strong>3 paradas principais</strong>. O mais importante não é apenas vencer, mas <strong>conhecer o BICT e suas possibilidades.</strong></div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n0">&#128100;</div><div><div class="stop-title">Formas de Entrada</div></div></div><div class="stop-body"><strong>&#9679; ENEM</strong> &mdash; Exame Nacional do Ensino Médio<br><strong>&#9679; PAS</strong> &mdash; Programa de Avaliação Seriada<br><strong>&#9679; PSS</strong> &mdash; Processo Seletivo Simplificado</div></div>
+  </div>
+  <div class="gtab-panel" id="tp-paradas">
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n0">&#127937;</div><div><div class="stop-title">Início — Entrando na UFLA</div><div class="stop-loc">Ponto de partida</div></div></div><div class="stop-body"><div class="mission-box">&#128178; Placa: <strong>"Seu futuro começa aqui"</strong></div>Participantes recebem identificação: <strong>ENEM, PAS ou PSS</strong>.<br><br><strong>Monitor:</strong> <em>"Agora vocês vão iniciar a Trilha do Futuro!"</em></div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n1">1</div><div><div class="stop-title">Conhecendo o BICT</div><div class="stop-loc">~2 metros depois do início</div></div></div><div class="stop-body"><div class="mission-box">&#128178; Placa: <strong>"O que é o BICT?"</strong></div>Responde uma <strong>pergunta rápida</strong> sobre o BICT.<br><br>✅ Acertou: continua &nbsp;|&nbsp; ❌ Errou: monitor explica e continua.</div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n2">2</div><div><div class="stop-title">Vivendo a Universidade</div><div class="stop-loc">~2 metros depois da Parada 1</div></div></div><div class="stop-body"><div class="mission-box">&#128178; Placa: <strong>"Vivendo a UFLA"</strong></div>Sorteia um <strong>card</strong> e comenta em até <strong>10 segundos</strong>.<br><br>Cards: <strong>Pesquisa · Ensino · Extensão · Inovação · Projeto Integrador</strong></div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n3">3</div><div><div class="stop-title">Onde o BICT Pode te Levar?</div><div class="stop-loc">Últimos metros da trilha</div></div></div><div class="stop-body"><div class="mission-box">&#128178; Placas com possibilidades de futuro</div>Escolhe: <strong>&#128187; Eng. Software · &#9889; Eng. Elétrica · &#9881;&#65039; Eng. Produção · &#128300; Pesquisa · &#128640; Empreendedorismo</strong><br><br><strong>Monitor:</strong> <em>"Qual dessas áreas mais combina com você?"</em></div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n0">&#127937;</div><div><div class="stop-title">Final</div></div></div><div class="stop-body"><div class="mission-box">&#127942; <strong>"PARABÉNS! VOCÊ COMPLETOU A TRILHA DO FUTURO!"</strong></div>Brindes: <strong>Foto · Adesivo · Carimbo · Marcador de página</strong></div></div>
+  </div>
+  <div class="gtab-panel" id="tp-perguntas">
+    <p style="font-size:.81rem;color:var(--mut);margin-bottom:.9rem">Clique para revelar a resposta. Use na <strong>Parada 1</strong>.</p>
+    <div class="guide-q-list" id="guideQList"></div>
+    <button class="btn btn-v" style="margin-top:.9rem;font-size:.82rem;padding:.6rem" onclick="shuffleGuideQs()">&#128256; Embaralhar</button>
+  </div>
+  <div class="gtab-panel" id="tp-cards">
+    <p style="font-size:.81rem;color:var(--mut);margin-bottom:.82rem">Cards da <strong>Parada 2</strong>. Toque para revelar.</p>
+    <div class="fut-cards-grid" id="futCardsGrid"></div>
+    <p style="font-size:.76rem;color:var(--mut);margin-top:.4rem">Cada participante comenta em até <strong>10 segundos</strong>.</p>
+  </div>
+  <div class="gtab-panel" id="tp-material">
+    <p style="font-size:.81rem;color:var(--mut);margin-bottom:.82rem">Tudo necessário para montar a Trilha do Futuro:</p>
+    <div class="mat-list" id="matList"></div>
+  </div>
+  <div class="gtab-panel" id="tp-regras">
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n0">&#128260;</div><div><div class="stop-title">Regras Gerais</div></div></div><div class="stop-body"><strong>1.</strong> Três participantes por rodada.<br><strong>2.</strong> Cada um usa um <strong>saco identificado</strong> (ENEM, PAS ou PSS).<br><strong>3.</strong> Todos começam no início.<br><strong>4.</strong> Ao sinal do monitor, começa a corrida.<br><strong>5.</strong> Em cada parada, cumpre a missão antes de continuar.<br><strong>6.</strong> O jogo termina ao chegar ao painel final.<br><strong>7.</strong> O mais importante é <strong>conhecer o BICT!</strong></div></div>
+    <div class="stop-card"><div class="stop-header"><div class="stop-num stop-n1">&#10067;</div><div><div class="stop-title">Regra das Paradas</div></div></div><div class="stop-body"><strong>Parada 1:</strong> Acertou → continua. Errou → monitor explica → continua.<br><br><strong>Parada 2:</strong> Comenta o card em até 10 segundos. Monitor explica.<br><br><strong>Parada 3:</strong> Escolhe uma área do futuro. Não há certo ou errado — é uma reflexão!</div></div>
+  </div>
+</div>
+</div>
+
+</div>
+
+<!-- ═══ OVERLAY: QUIZ SETTINGS ════════════════════════════ -->
+<div id="settingsOverlay" class="gsov">
+  <div class="gspanel">
+    <div class="gspanel-hdr">
+      <h2>&#9881;&#65039; Configurações do Quiz</h2>
+      <button class="gs-close" onclick="closeSettings()">&#10005;</button>
+    </div>
+
+    <!-- Número de perguntas -->
+    <div style="margin-bottom:1.1rem">
+      <div style="font-size:.75rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.55rem">Número de Perguntas</div>
+      <div class="pills" id="pillsNum">
+        <button class="pill" onclick="setCfgNum(5,this)">5</button>
+        <button class="pill on" onclick="setCfgNum(10,this)">10</button>
+        <button class="pill" onclick="setCfgNum(15,this)">15</button>
+        <button class="pill" onclick="setCfgNum(20,this)">20</button>
+      </div>
+    </div>
+
+    <!-- Categoria -->
+    <div style="margin-bottom:1.1rem">
+      <div style="font-size:.75rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.55rem">Categoria</div>
+      <div class="pills" id="pillsCat">
+        <button class="pill on" onclick="setCfgCat('all',this)">Todas</button>
+        <button class="pill" onclick="setCfgCat('geral',this)">Geral</button>
+        <button class="pill" onclick="setCfgCat('sw',this)">Software</button>
+        <button class="pill" onclick="setCfgCat('ee',this)">El&#233;trica</button>
+        <button class="pill" onclick="setCfgCat('ep',this)">Produ&#231;&#227;o</button>
+        <button class="pill" onclick="setCfgCat('mk',this)">Mercado</button>
+      </div>
+    </div>
+
+    <!-- Timer -->
+    <div style="margin-bottom:1.1rem">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          &#9200; Timer por pergunta
+          <small>30 segundos para responder</small>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="timerToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Info disponível -->
+    <div class="cfg-info-txt" style="margin-bottom:1.1rem">
+      &#128203; <span id="cfgAvail">67</span> perguntas dispon&#237;veis nessa sele&#231;&#227;o
+    </div>
+
+    <!-- Botão iniciar -->
+    <button class="btn btn-p" id="startBtn" onclick="startQuiz()" style="width:100%;margin-bottom:1.1rem">&#9889; Iniciar Quiz</button>
+
+    <!-- Exportar dados -->
+    <div style="background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);padding:.85rem 1rem">
+      <div style="font-size:.8rem;font-weight:700;margin-bottom:.55rem;display:flex;align-items:center;gap:.4rem">
+        &#128202; Dados Coletados
+      </div>
+      <div style="font-size:.8rem;color:var(--mut);margin-bottom:.7rem">
+        <span id="exportCountLabel">0 respostas</span> armazenadas
+      </div>
+      <button class="btn btn-s btn-sm" onclick="exportCSV()">&#128229; Exportar CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OVERLAY: BOARD SETTINGS ═══════════════════════════ -->
+<div id="boardSettingsOv" class="gsov">
+  <div class="gspanel">
+    <div class="gspanel-hdr">
+      <h2>&#127922; Configura&#231;&#245;es da Trilha</h2>
+      <button class="gs-close" onclick="closeBoardSettings()">&#10005;</button>
+    </div>
+    <div class="gs-tabs">
+      <button class="gs-tab gst-active" onclick="setBoardSettingsTab('perguntas',this)">Perguntas</button>
+      <button class="gs-tab" onclick="setBoardSettingsTab('zonas',this)">Zonas</button>
+    </div>
+
+    <!-- Aba: Perguntas -->
+    <div class="gs-panel-content gsvis" id="bst-perguntas">
+      <div id="boardModeInfoInSettings"></div>
+      <div class="gs-search">
+        <span style="color:var(--mut);font-size:.9rem">&#128269;</span>
+        <input type="text" id="bsSearchInput" placeholder="Buscar pergunta..." oninput="renderBoardSettingsQs()">
+      </div>
+      <div id="bsZoneFilter" class="zone-filter">
+        <button class="zf-btn zf-all zf-on" onclick="setBsZone('',this)">Todas</button>
+        <button class="zf-btn zf-ufla" onclick="setBsZone('Entrando na UFLA',this)">Entrando na UFLA</button>
+        <button class="zf-btn zf-bict" onclick="setBsZone('Conhecendo o BICT',this)">Conhecendo o BICT</button>
+        <button class="zf-btn zf-univ" onclick="setBsZone('Vivendo a Universidade',this)">Vivendo a Univ.</button>
+        <button class="zf-btn zf-areas" onclick="setBsZone('Descobrindo as &#193;reas',this)">&#193;reas</button>
+        <button class="zf-btn zf-trilha" onclick="setBsZone('Escolhendo sua Trilha',this)">Trilha</button>
+      </div>
+      <div style="font-size:.74rem;color:var(--mut);margin-bottom:.55rem" id="bsQCount"></div>
+      <div class="gsq-list" id="bsQList"></div>
+    </div>
+
+    <!-- Aba: Zonas -->
+    <div class="gs-panel-content" id="bst-zonas">
+      <div id="zonasSummary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OVERLAY: FUTURO SETTINGS ══════════════════════════ -->
+<div id="futSettingsOv" class="gsov">
+  <div class="gspanel">
+    <div class="gspanel-hdr">
+      <h2>&#127939; Configura&#231;&#245;es da Trilha do Futuro</h2>
+      <button class="gs-close" onclick="closeFutSettings()">&#10005;</button>
+    </div>
+    <div class="gs-tabs">
+      <button class="gs-tab gst-active" onclick="setFutSettingsTab('parada1',this)">Parada 1</button>
+      <button class="gs-tab" onclick="setFutSettingsTab('cards',this)">Cards</button>
+    </div>
+
+    <!-- Aba: Parada 1 -->
+    <div class="gs-panel-content gsvis" id="fst-parada1">
+      <div class="gs-search">
+        <span style="color:var(--mut);font-size:.9rem">&#128269;</span>
+        <input type="text" id="fsSearchInput" placeholder="Buscar pergunta..." oninput="renderFutSettingsQs()">
+      </div>
+      <div style="font-size:.74rem;color:var(--mut);margin-bottom:.55rem" id="fsQCount"></div>
+      <div class="gsq-list" id="fsQList"></div>
+    </div>
+
+    <!-- Aba: Cards -->
+    <div class="gs-panel-content" id="fst-cards">
+      <div class="gsq-list" id="fsCardsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODELS ───────────────────────────────────────────────── -->
+<script src="js/models/QuizData.js"></script>
+<script src="js/models/BoardData.js"></script>
+<script src="js/models/FuturoData.js"></script>
+<script src="js/models/SurveyData.js"></script>
+<script src="js/models/AppState.js"></script>
+
+<!-- ── VIEWS ────────────────────────────────────────────────── -->
+<script src="js/views/Router.js"></script>
+<script src="js/views/QuizView.js"></script>
+<script src="js/views/BoardView.js"></script>
+<script src="js/views/FuturoView.js"></script>
+<script src="js/views/SettingsView.js"></script>
+
+<!-- ── CONTROLLERS ──────────────────────────────────────────── -->
+<script src="js/controllers/SurveyController.js"></script>
+<script src="js/controllers/QuizController.js"></script>
+<script src="js/controllers/BoardController.js"></script>
+<script src="js/controllers/AppController.js"></script>
+
+</body>
+</html>
