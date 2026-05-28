@@ -126,9 +126,7 @@ function updateExportCount() {
   if (el) el.textContent = n + ' resposta' + (n === 1 ? '' : 's');
 }
 
-function exportCSV() {
-  const data = loadSurveyData();
-  if (!data.length) { alert('Nenhuma resposta coletada ainda.'); return; }
+function _gerarCSV(data) {
   const headers = ['Data','Hora','Gênero','Idade','Situação','Conhecia a UFLA?',
                    'Conhecia o BICT?','Interesse no BICT','Acertos','%',
                    'Trilha Sugerida','Categoria Quiz','Tempo'];
@@ -149,6 +147,30 @@ function exportCSV() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+async function exportCSV() {
+  const btn = document.querySelector('[onclick="exportCSV()"]');
+
+  // tenta buscar do Firestore primeiro
+  if (typeof window.getAllFromFirestore === 'function') {
+    if (btn) { btn.textContent = '⏳ Buscando...'; btn.disabled = true; }
+    const data = await window.getAllFromFirestore();
+    if (btn) { btn.textContent = '📥 Exportar CSV'; btn.disabled = false; }
+
+    // filtra só respostas completas (ignora docs de interesse_pos_quiz)
+    const respostas = data.filter(r => r.data && r.acertos);
+    if (respostas.length) {
+      _gerarCSV(respostas);
+      return;
+    }
+    // se vier vazio do Firestore, cai no fallback abaixo
+  }
+
+  // fallback: localStorage
+  const local = loadSurveyData();
+  if (!local.length) { alert('Nenhuma resposta coletada ainda.'); return; }
+  _gerarCSV(local);
 }
 
 function selectPostOpt(value, el) {
